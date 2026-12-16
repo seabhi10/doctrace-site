@@ -1,0 +1,1 @@
+import{d as e,u as t}from"./index-BG8AUkwX.js";var n={abn:`89 788 479 065`},r=t();function i(){let t=e(n.abn);return t?(0,r.jsxs)(r.Fragment,{children:[`DocTrace, ABN `,t,`.`]}):(0,r.jsx)(r.Fragment,{children:`Business details available on request.`})}export{i as SellerNotice};
