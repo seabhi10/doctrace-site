@@ -65,7 +65,19 @@ main.guide .glossary div { padding: 1.25rem 0; border-top: 1px solid var(--line)
 main.guide .glossary dt { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.02em; }
 main.guide .glossary dd { margin: 0.5rem 0 0; max-width: 42rem; color: var(--text-soft); line-height: 1.55; }
 main.guide .related { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
-main.guide .related a { color: var(--accent-press); text-decoration: underline; text-underline-offset: 3px; }
+main.guide .related a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent-press);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+main.guide .related a:hover,
+main.guide .related a:focus-visible {
+  color: #004C99;
+  text-decoration-thickness: 2px;
+}
 main.guide .related li { min-height: 44px; display: flex; align-items: center; }
 main.guide .final { text-align: center; }
 main.guide .final .section-title { max-width: 18ch; margin-left: auto; margin-right: auto; }
@@ -95,6 +107,14 @@ main.guide .guide-links a { color: var(--accent-press); text-decoration: underli
   main.guide .check-list,
   main.guide .note-banner,
   main.guide .guide-links { max-width: none; }
+  main.guide .related { flex-direction: column; align-items: stretch; }
+  main.guide .related li { width: 100%; }
+  main.guide .related a {
+    width: 100%;
+    padding-top: 9px;
+    padding-bottom: 9px;
+    text-wrap: balance;
+  }
 }
 main.guide .guide-table-wrap { margin-bottom: 1.25rem; }
 main.guide table.guide-table caption { text-align: left; padding-bottom: 0.5rem; }
@@ -119,8 +139,15 @@ main.guide table.guide-table td.num { white-space: nowrap; font-variant-numeric:
 @media (min-width: 761px) {
   main.guide .wrap:has(> h2#mismatch-title),
   main.guide .wrap:has(> h2#keep-title),
-  main.guide:has(.guide-body, .guide-prose) > section[aria-labelledby="related-title"] > .wrap {
+  main.guide:has(.guide-body, .guide-prose) > section[aria-labelledby="related-title"] > .wrap,
+  main.guide:has(.guide-body, .guide-prose) > section[aria-labelledby="audience-related-title"] > .wrap {
     max-width: 42rem;
+  }
+  main.guide > section[aria-labelledby="audience-related-title"],
+  main.guide > section[aria-labelledby="related-title"] {
+    padding-top: 52px;
+    padding-bottom: 52px;
+    border-top: 1px solid #D2D2D7;
   }
 }
 main.guide .crumb { align-items: center; position: relative; z-index: 1; }
